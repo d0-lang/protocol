@@ -209,6 +209,24 @@ Russian entry with `labels` (German puts the article into `lemma` instead):
 }
 ```
 
+Entry with `examples` (a multi-word entry, see Lookup context):
+
+```jsonc
+{
+  "lemma": "мне нравится",
+  "pos": "X",
+  "senses": [
+    {
+      "glosses": ["I like", "someone likes something, literally “something pleases someone”"],
+      "examples": [
+        { "text": "Тебе нравится эта песня?", "translation": "Do you like this song?" },
+        { "text": "Детям очень понравился зоопарк.", "translation": "The kids really liked the zoo." }
+      ]
+    }
+  ]
+}
+```
+
 Japanese entry with `reading`:
 
 ```jsonc
@@ -280,6 +298,7 @@ Rules:
 - `labels`: optional tags shown next to the headword, mostly grammar (`["f", "anim"]`, `["pf"]`), and the form that matched (`["3sg pres"]`). The server picks the strings, and the client shows them without interpreting them. A server may explain them (see Label explanations).
 - `senses[].glosses`: at least one string. What the word means in this sense, in the pair's target language: one or more equivalents (`["mother"]`), or a definition, which a same-language pair always sends.
 - `senses[].see`: optional words the sense points at (`"synonym of grządka"` → `["grządka"]`). It names a word, never a sense, written as its entry's `lemma` (`der Hund`, not `Hund`), one per lemma when there are several (`der See`, `die See`). Each must have an entry on this server. Following one is a lookup of that string that shows only entries with that `lemma`. Clients may ignore it.
+- `senses[].examples`: optional sentences that show the sense in use, at most three. `text` is in the looked-up word's language, and the optional `translation` in the pair's target language. Both are plain text, at most 300 characters. The client shows them after the sense's glosses. Clients may ignore it.
 - `sources`: optional links to the pages the entry is built from (the word's Wiktionary page; two when a meaning was copied from a base word's page). The client shows a link only when its origin is the origin of a `url` in the metadata `sources`, and names it with that source's `name` (see Sources). An entry the server wrote itself has none.
 - `pron`: optional, and so is every field in it.
     - `ipa`: IPA strings.
