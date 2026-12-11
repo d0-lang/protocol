@@ -307,7 +307,7 @@ Rules:
         - `source`: optional link to the page that credits the recording (its file page on Wikimedia Commons). Shown under the same rule as an entry's `sources`. Two items with the same `source` are one recording in two formats.
     - `reading`: the word in a script the user can sound out (kana for Japanese, Latin letters for Cyrillic).
 - `segments`: optional split of the word into written pieces (`Rettung` + `s` + `fonds`) or logical ones (`talo` + `ssa`). The entries mean the same with or without it.
-    - `text`: joined in order, the texts equal the word exactly as sent, before NFC or case folding. One exception: in a script without spaces the client may send only a piece of the word (`食` of `食べました`). The server then names the whole word as the one-string `match` of its first entry, and the texts equal that string instead of `word` (see Context-match).
+    - `text`: joined in order, the texts equal the word exactly as sent, before NFC or case folding. One exception: when the client sends only a piece of a word (`食` of `食べました`, `midi` of `l'après-midi`), the server may name the whole word as the one-string `match` of its first entry, and the texts then equal that string instead of `word` (see Context-match).
     - `entries`: optional indexes into `entries`, each entry in at most one segment. Entries in no segment belong to the whole word and come first. Within a segment, entries keep the top-level ranking. A segment without entries (the linking `s`) has no meaning of its own.
     - The main segment is the one that holds the first entry that is in a segment. The client shows it first, together with the whole-word entries; the other segments stay in written order and are shown when the user picks them. A server ranks first the entries of the piece that carries the word's meaning (the stem `pend` of `ninakupenda`, though `ni`, `na` and `ku` are written before it). A server with no such preference lists entries in segment order, which makes the first segment the main one.
     - The server sends one split, the one it finds most likely, and no alternatives. The split is a flat list: a piece has no pieces of its own, and how finely to cut is the server's choice (`Haupt` + `bahnhofsuhr`).
@@ -359,6 +359,7 @@ More examples:
 - `word=miejsce`, `context="Miało to miejsce wczoraj."` → mieć miejsce, `match` `["Miało", "miejsce"]`
 - `word=кого`, `context="Позови кого-нибудь."` → кто́-нибудь, `match` `["кого-нибудь"]`
 - `word=食`, `context="昨日、寿司を食べました。"` → 食べる, `match` `["食べました"]`
+- `word=midi`, `context="Il dort l'après-midi."` → après-midi, `match` `["l'après-midi"]`, `segments` `l'` + `après-midi`
 
 Rules:
 
@@ -367,7 +368,7 @@ Rules:
 - One of the strings contains the clicked occurrence of `word`. When `word` occurs more than once in `context`, the client sends `at`, and the server returns only entries matched at that occurrence. `match` carries no offsets, so the client cannot tell by itself which occurrence the server matched; `match` is what it highlights.
 - When a `match` string appears more than once in `context`, the client anchors on the clicked occurrence and places the strings in order so that one of them covers it.
 - `match` is not for compounds inside one written word; that is what `segments` is for.
-- In scripts without spaces the client's tokenizer may give only a piece of a word (`食` or `べ` of `食べました`, `し` of `勉強しています`). The server may then return the whole word as a one-string `match`, and `segments`, if sent, split that string.
+- The client's tokenizer may give only a piece of a word: in scripts without spaces (`食` or `べ` of `食べました`, `し` of `勉強しています`), or where a hyphen joins words (`l'après` or `midi` of `l'après-midi`). The server may then return the whole word as a one-string `match`, and `segments`, if sent, split that string (`l'` + `après-midi`).
 - While the popover is open, the client underlines or tints the matched parts in the text.
 
 Example: the user clicks `勉強` in `私は毎日日本語を勉強しています。` (`word` `勉強`, `lang` `ja_en`, with `context`). The tokenizer stops at `勉強`, but the word is `勉強しています`. The server sends the whole word as the `match` of its first entry, and `segments` splits it into its pieces:
@@ -394,6 +395,6 @@ Example: the user clicks `勉強` in `私は毎日日本語を勉強していま
 
 - The client only finds the piece of text the user clicked, with the browser's word segmenter. It needs no tokenizer per language, though one may be added for some languages later. The server receives that piece as it appears in the text, plus `context` as described above.
 - What the piece belongs to in the sentence is found on the server, from `context`: German separable verbs, phrases, hyphen-joined words, and word boundaries in Japanese and Chinese.
-- A segmenter without a dictionary cuts inflected words short in scripts without spaces (`Intl.Segmenter` splits `食べました` into `食`, `べ`, `ま`, `した`). With `context`, the server finds the whole word around the click and returns it as `match`; without `context` it answers the piece as sent.
+- A segmenter without a dictionary cuts inflected words short in scripts without spaces (`Intl.Segmenter` splits `食べました` into `食`, `べ`, `ま`, `した`), and cuts words at hyphens everywhere (`l'après`, `-`, `midi`). With `context`, the server finds the whole word around the click and returns it as `match`; without `context` it answers the piece as sent.
 - Deinflection happens on the server: an inflected word (`Mütter`) returns the entries of its base form (`Mutter`). The server may name the form that matched with `labels` on that entry, explained like any other label (`va` returns `aller` with `3sg pres` and `2sg imp`, since it is both; `並んで` returns `並ぶ` with `て form`). It names only the matched form, never the rest of the word's forms.
 - The server returns all matching entries. Picking the right sense is out of scope for this protocol.
