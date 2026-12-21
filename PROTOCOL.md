@@ -88,6 +88,8 @@ When the client binds a server, it stores the URL, the key, the `verification_ur
 
 When a later metadata fetch carries a hash that differs from the stored one, or adds or drops the `legal` section, the client stops sending lookups to that server until the user acknowledges the change. The prompt names the document that changed, shows `privacy_change` or `tos_change` if present, labeled as the server's own summary, and links the document. Without a change text it only says the document changed. On acknowledge, the client stores the new hash. Change texts are at most 500 characters and are not shown on the first bind.
 
+A daily fetch would leave up to a day in which a client keeps sending lookups under texts its user has not seen. So every `/v1/lookup` carries an `X-Legal` header naming the texts the user last acknowledged: the stored `privacy_hash`, a space, then the stored `tos_hash`, or `none` when the client bound the server without a `legal` section. When that differs from the server's current texts, the server answers `412` with `{"error": "legal_changed"}`, does not look up the word, and keeps nothing from the request. The `412` is not signed, so the client does not prompt on it alone: it fetches metadata right away and goes by that, as above. It fetches this way at most once every 5 minutes, so a server whose hosts switch texts a few seconds apart does not make it fetch on every click. A server answers a lookup without `X-Legal` as usual, so a client that does not send the header still works and learns of a change at its next metadata fetch.
+
 If metadata has no `legal` section, the client tells the user to use the server only for testing, and only if they are affiliated with its developers or maintainers. The message is locked for 5 seconds; on Continue the client binds the server as usual. A server that lists `context` without `legal` gets no sentences until the user agrees to that in the same message.
 
 ### Sources
@@ -168,6 +170,8 @@ Request: POST `/v1/lookup` with a JSON body (`Content-Type: application/json`):
 - `lang` (required): a language pair the server lists in metadata.
 - `context` (optional): the sentence or subtitle line containing `word`, or a part of it around `word`. At most 500 characters. See Lookup context.
 - `at` (optional): a number, which occurrence of `word` in `context` was clicked. See Lookup context.
+
+The request also carries the `X-Legal` header (see Legal).
 
 Lengths are counted in UTF-16 code units. A client does not look up a longer `word`. When the sentence is longer than 500, it sends the part around `word` (see Lookup context), and without `context` when it can't. A server may answer a longer `context` with `400` `bad_request`.
 
@@ -314,7 +318,7 @@ Rules:
     - A response may hold a split and entries for the whole word together (`送る` for `お送り`, next to the pieces `お` and `送り`).
     - Endings are ordinary entries: a canonical `lemma` (`-ssa` for `ssa` and `ssä`), their meaning as the gloss, and `pos` `X` unless a UD tag fits (`AUX`). The segment `text` stays the surface form.
 - Not in v1: a word's inflected forms and inflection tables, and usage labels (archaic, colloquial). The form that matched may be a label (see Note: tokenizing and deinflection).
-- Not found: `200` with `{"entries": []}`. Errors: `400` with `{"error": "bad_request"}` or `{"error": "unsupported_lang"}`.
+- Not found: `200` with `{"entries": []}`. Errors: `400` with `{"error": "bad_request"}` or `{"error": "unsupported_lang"}`, and `412` with `{"error": "legal_changed"}` when `X-Legal` names other texts than the current ones (see Legal).
 
 ### Lookup context (optional)
 
