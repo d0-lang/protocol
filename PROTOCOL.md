@@ -316,8 +316,8 @@ Rules:
     - The main segment is the one that holds the first entry that is in a segment. The client shows it first, together with the whole-word entries; the other segments stay in written order and are shown when the user picks them. A server ranks first the entries of the piece that carries the word's meaning (the stem `pend` of `ninakupenda`, though `ni`, `na` and `ku` are written before it). A server with no such preference lists entries in segment order, which makes the first segment the main one.
     - The server sends one split, the one it finds most likely, and no alternatives. The split is a flat list: a piece has no pieces of its own, and how finely to cut is the server's choice (`Haupt` + `bahnhofsuhr`).
     - A response may hold a split and entries for the whole word together (`送る` for `お送り`, next to the pieces `お` and `送り`).
-    - `word`: optional number of the word the segment belongs to, for a split that covers several words of the text, because the client's piece was cut across them (`はま` of `彼はまだ来ない`). Numbers start at 0 and go up by one in written order, and segments with the same number stand next to each other. Either every segment has one or none does. Without them, the split is one word.
-    - When segments have `word`, the client shows the word that holds the clicked letter: its segments, with the main segment picked among them, and the entries in no segment. The other words are not shown. When the client can't tell which letter was clicked, that word has no entries, or the numbers break the rule above, the client shows the split as if it had no numbers.
+    - `word`: optional number of the word the segment belongs to, for a split that covers several words of the text, because the client's piece was cut across them (`はま` of `彼はまだ来ない`). Without it, the segment belongs to word 0, so a split without numbers is one word. The first segment is in word 0, and each next one is in the same word or in the next (`0`, `0`, `1`, `2`).
+    - When the split covers several words, the client shows the word that holds the clicked letter: its segments, with the main segment picked among them, and the entries in no segment. The other words are not shown. When the client can't tell which letter was clicked, that word has no entries, or the numbers break the rule above, the client shows the split as if it had no numbers.
     - Endings are ordinary entries: a canonical `lemma` (`-ssa` for `ssa` and `ssä`), their meaning as the gloss, and `pos` `X` unless a UD tag fits (`AUX`). The segment `text` stays the surface form.
 - Not in v1: a word's inflected forms and inflection tables, and usage labels (archaic, colloquial). The form that matched may be a label (see Note: tokenizing and deinflection).
 - Not found: `200` with `{"entries": []}`. Errors: `400` with `{"error": "bad_request"}` or `{"error": "unsupported_lang"}`, and `412` with `{"error": "legal_changed"}` when `X-Legal` names other texts than the current ones (see Legal).
@@ -397,7 +397,7 @@ Example: the user clicks `勉強` in `私は毎日日本語を勉強していま
 }
 ```
 
-Example: the tokenizer cuts `彼はまだ来ない。` into `彼`, `はま`, `だ` and so on, and the user clicks `は` (`word` `はま`). The piece touches two words, so the segments are numbered:
+Example: the tokenizer cuts `彼はまだ来ない。` into `彼`, `はま`, `だ` and so on, and the user clicks `は` (`word` `はま`). The piece touches two words, so `まだ` is numbered as the second:
 
 ```jsonc
 {
@@ -406,7 +406,7 @@ Example: the tokenizer cuts `彼はまだ来ない。` into `彼`, `はま`, `�
     { "lemma": "は", "pos": "PART", "senses": [ { "glosses": ["marks what the sentence is about"] } ] }
   ],
   "segments": [
-    { "text": "は", "entries": [1], "word": 0 },
+    { "text": "は", "entries": [1] },
     { "text": "まだ", "entries": [0], "word": 1 }
   ]
 }
