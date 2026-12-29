@@ -2,7 +2,7 @@
 
 The d0 lookup protocol is how a reading app (the *client*) asks a dictionary *server* about a word. The client sends the word you clicked, and the sentence around it if you allow that; the server answers with dictionary entries, and says which part of the sentence they belong to.
 
-Any client works with any server. A user adds the servers they trust and picks one per language.
+Any client works with any server. A user adds the servers they trust. A language can be on several of them, and the client asks them in the order the user sets.
 
 ## What it gives you
 
@@ -60,6 +60,7 @@ A lookup, for `Kraft` in *Das Gesetz tritt morgen in Kraft.*:
 | --- | --- |
 | [PROTOCOL.md](PROTOCOL.md) | The full protocol: every endpoint, field and rule, for clients and servers. When documents disagree, this one is right. |
 | [SERVER.md](SERVER.md) | Building a server: what a server has to do, step by step, with links into the full protocol. |
+| [CLIENT.md](CLIENT.md) | Building a client: advice on showing answers and asking the user. |
 
 ## Implementations
 

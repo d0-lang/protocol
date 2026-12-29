@@ -58,9 +58,9 @@ What goes in:
 
 A public server publishes a privacy policy and terms, links them in `legal`, and sends the sha256 (lowercase hex) of each one's source text. Clients store the hashes. **Any change to either text changes its hash, and every client then stops sending lookups until its user has seen the change**, so settle the texts before you go public. A change can carry a short summary of up to 500 characters (`privacy_change`, `tos_change`).
 
-Clients send the hashes their user last acknowledged in an `X-Legal` header on every lookup (`none` if they bound you without `legal`). When it is there and differs from your current texts, answer `412` with `{"error": "legal_changed"}` and drop the request. The client then fetches your metadata and shows the change.
+Clients send the hashes their user last accepted in an `X-Legal` header on every lookup (`none` if they bound you without `legal`). When it is there and differs from your current texts, answer `412` with `{"error": "legal_changed"}` and drop the request. The client then fetches your metadata and shows the change.
 
-Without `legal`, clients tell users your server is for testing only, and send it no sentences unless the user agrees in that same message.
+Without `legal`, clients tell users your server is for testing only, and send it no sentences unless the user agrees to that too. A server on the user's own device (`localhost`) needs no `legal`.
 
 dict-server-ts has templates for both texts, written for EU law.
 
@@ -72,7 +72,7 @@ List `context` in `features`, and clients that the user allows will send the sen
 
 **Never log `context`**, at the server or at a proxy in front of it. It comes from whatever the user is reading.
 
-With `context-match` in `features` too, each entry that's there because of the sentence carries `match`: the exact substrings of `context` it covers, in order, which clients underline.
+With `context-match` in `features` too, each entry that's there because of the sentence carries `match`: the exact substrings of `context` it covers, in order.
 
 → [Lookup context](PROTOCOL.md#lookup-context-optional), [Context-match](PROTOCOL.md#context-match-match-on-entries)
 
@@ -84,7 +84,7 @@ If your entries carry grammar `labels` (`pf`, `anim`), list `labels` in `feature
 
 ## 7. Moving to a new address
 
-If the server moves, `GET /v1/get-meta` at the old address answers with a signed `{"nonce": …, "new_source": "https://…"}`. Clients follow it with the same key and no warning.
+If the server moves, `GET /v1/get-meta` at the old address answers with a signed `{"nonce": …, "new_source": "https://…"}`. Clients follow it with the same key and ask the user nothing, unless the old address was on the user's own device.
 
 → [Domain move](PROTOCOL.md#domain-move)
 
