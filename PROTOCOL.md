@@ -213,9 +213,13 @@ Russian entry with `labels` (German puts the article into `lemma` instead):
 }
 ```
 
-Form with `marked` (`word` `руки`, `lang` `ru_en`, `context` `Он вернулся без руки.`). The sentence decides between `руки́` and `ру́ки`:
+Russian texts don't write the stress, and `руки` can be `руки́` ("of the hand") or `ру́ки` ("hands"). Here the sentence settles it, so the answer has `marked`:
 
 ```jsonc
+// request
+{ "word": "руки", "lang": "ru_en", "context": "Он вернулся без руки." }
+
+// response
 {
   "entries": [
     { "lemma": "рука́", "pos": "NOUN", "labels": ["f", "inan", "gen sg"], "senses": [ { "glosses": ["hand, arm"] } ] }
