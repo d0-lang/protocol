@@ -216,7 +216,7 @@ Russian entry with `labels` (German puts the article into `lemma` instead):
 }
 ```
 
-Russian texts don't write the stress, and `руки` can be `руки́` ("of the hand") or `ру́ки` ("hands"). Here the sentence settles it, so the answer has `marked`:
+Use `marked` to clarify accentuation:
 
 ```jsonc
 // request
