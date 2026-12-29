@@ -78,7 +78,7 @@ A move from the user's own device (see Legal) to any other address is the except
 
 ### Legal
 
-The server hosts its privacy policy and terms of service itself and links to them. Before it binds a server, the client links both and tells the user, in its own words and not the server's, what the server gets:
+The server hosts its privacy policy and terms of service itself. Before binding it, the client shows links to both and discloses what the server gets, based on `features`:
 
 - Always: the server sees every word looked up, and the user's IP address.
 - If `features` lists `context`: the server also receives the sentence around the word.
