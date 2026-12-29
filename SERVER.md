@@ -84,7 +84,7 @@ If your entries carry grammar `labels` (`pf`, `anim`), list `labels` in `feature
 
 ## 7. Moving to a new address
 
-If the server moves, `GET /v1/get-meta` at the old address answers with a signed `{"nonce": …, "new_source": "https://…"}`. Clients follow it with the same key and ask the user nothing, unless the old address was on the user's own device.
+If the server moves, `GET /v1/get-meta` at the old address answers with a signed `{"nonce": …, "new_source": "https://…"}`. Clients follow it with the same key and tell the user the new address. Lookups go on, unless the old address was on the user's own device: then the user accepts the new one first.
 
 → [Domain move](PROTOCOL.md#domain-move)
 

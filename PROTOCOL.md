@@ -72,7 +72,7 @@ When maintainers move the server to a new domain, `/v1/get-meta` returns this bo
 { "nonce": "...", "new_source": "https://..." }
 ```
 
-The signing key stays the same, so this is not an identity change, and the user does not have to accept it. If the signature verifies, the client replaces the stored URL with `new_source` and fetches metadata from there with the same key. If it does not verify, the client ignores `new_source`.
+The signing key stays the same, so this is not an identity change. If the signature verifies, the client replaces the stored URL with `new_source`, fetches metadata from there with the same key, and tells the user the new address. Lookups go on, as the user does not have to accept it. If it does not verify, the client ignores `new_source`.
 
 A move from the user's own device (see Legal) to any other address is the exception: the user accepted nothing for the old address, so the client sends no lookups to the new one until they accept it like a new server.
 
