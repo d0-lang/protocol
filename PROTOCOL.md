@@ -123,7 +123,7 @@ https://example.org/report?form=word
 → https://example.org/report?form=word&word=Mutter&lang=de_en&client=dadict%2F0.6.0
 ```
 
-The client adds nothing else: not the sentence around the word, and not the page the user is on. The user can write those into the report. The page may belong to someone other than the server (an issue tracker), and it learns the word, so the client opens it only when the user asks, and tells them which host it is.
+The client adds nothing else, like the sentence around the word or the page the user is on.
 
 A changed `report_url` is not a legal change and does not pause lookups.
 

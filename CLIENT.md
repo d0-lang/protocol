@@ -8,8 +8,9 @@ Advice on showing answers and asking the user, from building [DaDict](https://gi
 - **On a changed key**, show the stored `verification_urls`, so the user can check with the maintainers before accepting.
 - **On a changed policy**, name the document, link it, and label `privacy_change` and `tos_change` as the server's own summary. Without one, only say that the document changed.
 - **Let the user choose where sentences come from**, per server. DaDict offers all sites, all sites except the ones the user blocked (the default), and never.
+- **Before opening a report page**, name the host it is on. It may be someone else's, like an issue tracker, and it learns the word.
 
-→ [Identity change](PROTOCOL.md#identity-change), [Legal](PROTOCOL.md#legal), [Lookup context](PROTOCOL.md#lookup-context-optional)
+→ [Identity change](PROTOCOL.md#identity-change), [Legal](PROTOCOL.md#legal), [Reports](PROTOCOL.md#reports-optional), [Lookup context](PROTOCOL.md#lookup-context-optional)
 
 ## Showing an answer
 
