@@ -48,6 +48,7 @@ What goes in:
 - **One entry per headword.** Headword, part of speech and labels together; different meanings are senses of one entry. `pos` is a Universal Dependencies tag, or `X`.
 - **Nothing found** is `200` with `{"entries": []}`. A pair you don't serve is `400` with `{"error": "unsupported_lang"}`.
 - **Compounds and endings**, if you split words: `segments`, whose texts join back into the word exactly as sent.
+- **Marks** the text leaves out, like a stress accent: `marked`, the word as sent with them added (`руки́` for `руки`). Only when you are sure of them.
 - **Pronunciation**: audio as links only, from your own host or `upload.wikimedia.org`. Clients play nothing else.
 - **Links** in an answer (`sources` on entries, `source` on audio) are shown only when they point to a site you listed in your metadata `sources`.
 

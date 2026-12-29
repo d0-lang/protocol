@@ -213,6 +213,21 @@ Russian entry with `labels` (German puts the article into `lemma` instead):
 }
 ```
 
+Use `marked` to clarify accentuation:
+
+```jsonc
+// request
+{ "word": "руки", "lang": "ru_en", "context": "Он вернулся без руки." }
+
+// response
+{
+  "entries": [
+    { "lemma": "рука́", "pos": "NOUN", "labels": ["f", "inan", "gen sg"], "senses": [ { "glosses": ["hand, arm"] } ] }
+  ],
+  "marked": "руки́"
+}
+```
+
 Entry with `examples` (a multi-word entry, see Lookup context):
 
 ```jsonc
@@ -319,7 +334,12 @@ Rules:
     - `word`: optional number of the word the segment belongs to, for a split that covers several words of the text, because the client's piece was cut across them (`はま` of `彼はまだ来ない`). Without it, the segment belongs to word 0, so a split without numbers is one word. The first segment is in word 0, and each next one is in the same word or in the next (`0`, `0`, `1`, `2`).
     - When the split covers several words, the client shows the word that holds the clicked letter: its segments, with the main segment picked among them, and the entries in no segment. The other words are not shown. When the user picks a piece without pointing at a letter (with a gamepad), its first letter counts as the clicked one. When the user selected the text instead, that word has no entries, or the numbers break the rule above, the client shows the split as if it had no numbers.
     - Endings are ordinary entries: a canonical `lemma` (`-ssa` for `ssa` and `ssä`), their meaning as the gloss, and `pos` `X` unless a UD tag fits (`AUX`). The segment `text` stays the surface form.
-- Not in v1: a word's inflected forms and inflection tables, and usage labels (archaic, colloquial). The form that matched may be a label (see Note: tokenizing and deinflection).
+- `marked`: optional. Clarifies how the word is said, in languages whose texts leave out marks for it: stress in Russian and Ukrainian (`руки́` for `руки`, `ещё` for `еще`), vowels in Arabic and Hebrew (`كُتُب` for `كتب`). It is `word` as sent, with those marks added.
+    - It has the letters of `word`, with the same capitals, and every mark `word` already has. A misspelled word stays misspelled.
+    - The two are compared in Unicode NFD, where `ё` is `е` and a combining mark: `marked` without the added combining marks equals `word`. The client ignores one that does not.
+    - It is the form in the text, not the `lemma`, and agrees with the first entry.
+    - The server sends it only when one way to mark the word is possible, from `word` alone or from `context`. Otherwise it leaves the field out (`замок` alone is `за́мок` "castle" or `замо́к` "lock").
+- Not in v1: a word's inflected forms and inflection tables, and usage labels (archaic, colloquial). The form that matched may be a label (see Note: tokenizing and deinflection), and `marked` shows its marks.
 - Not found: `200` with `{"entries": []}`. Errors: `400` with `{"error": "bad_request"}` or `{"error": "unsupported_lang"}`, and `412` with `{"error": "legal_changed"}` when `X-Legal` names other texts than the current ones (see Legal).
 
 ### Lookup context (optional)
