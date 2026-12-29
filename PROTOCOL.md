@@ -100,14 +100,14 @@ A server on the user's own device (`localhost`, `127.0.0.0/8` or `::1`) is the u
 `sources` lists whose material the server's answers are built from, so the client can credit them. A server whose data needs credit (Wiktionary is CC BY-SA) lists it here.
 
 - `name`: who is credited. At most 100 characters; short names fit best (`Wiktionary`).
-- `url`: the source's site, `https`. Its origin also decides which links in a lookup answer the client uses (see `sources` on entries and `source` on audio).
+- `url`: the source's site, `https`. Its origin also decides which links in a lookup answer the client shows (see `sources` on entries and `source` on audio).
 - `license`: optional. The SPDX identifier where one exists (`CC-BY-SA-4.0`), otherwise the licence's name. At most 100 characters. Left out when each item has its own licence (recordings on Wikimedia Commons).
 - `license_url`: optional link to the licence text, `https`.
 - `languages`: optional list of the language pairs the source is used for. Missing means every pair.
 
 The client writes the credit itself: the data is derived from `name`, under `license`, with the links. The user can see it before binding the server and at any time after. A changed `sources` list is not a legal change and does not pause lookups.
 
-In a lookup answer, entries and audio carry links to the exact page they come from. The client uses such a link only when its origin is the origin of a `url` in `sources`, and names it with that source's `name`. So the server sends no credit text with a lookup, and can only link to sites named in signed metadata.
+In a lookup answer, entries and audio carry links to the exact page they come from. The client shows such a link only when its origin is the origin of a `url` in `sources`, and names it with that source's `name`. So the server sends no credit text with a lookup, and can only link to sites named in signed metadata.
 
 ### Reports (optional)
 
@@ -329,16 +329,16 @@ Rules:
 - `entries`: a server should send one per headword (`lemma`, `pos`, `labels` and `pron.reading` together); the client does not rely on it. Different grammar means separate entries (`der See` "lake", `die See` "sea"), and so does a different reading (`力` as ちから and as りき). Different meanings of one headword are senses of one entry (`die Mutter` "mother" and "nut"). The client keeps the server's order and does not merge entries.
 - `lemma`: the headword as a learner's dictionary prints it, with marks texts leave out (`соба́ка`) and, where the server chooses, what is learned with the word (`der Hund`, `der/das Bonbon`). Words in round brackets are learned with it but not written with it in text, like a Latvian verb's key forms (`nogrimt (nogrimstu, nogrimu)`). Grammar a dictionary prints as an abbreviation goes in `labels`.
 - `pos`: a Universal Dependencies tag (`NOUN`, `VERB`, `ADJ`, ...), or `X` when none fits.
-- `labels`: optional tags for the headword, mostly grammar (`["f", "anim"]`, `["pf"]`), and the form that matched (`["3sg pres"]`). The server picks the strings, and the client passes them on without interpreting them. A server may explain them (see Label explanations).
+- `labels`: optional tags for the headword, mostly grammar (`["f", "anim"]`, `["pf"]`), and the form that matched (`["3sg pres"]`). The server picks the strings, and the client shows them without interpreting them. A server may explain them (see Label explanations).
 - `senses[].glosses`: at least one string. What the word means in this sense, in the pair's target language: one or more equivalents (`["mother"]`), or a definition, which a same-language pair always sends.
 - `senses[].see`: optional words the sense points at (`"synonym of grządka"` → `["grządka"]`). It names a word, never a sense, written as its entry's `lemma` (`der Hund`, not `Hund`), one per lemma when there are several (`der See`, `die See`). Each must have an entry on this server. A client finding it in the glosses may match it without its parts in round brackets (`nogrimt` for `nogrimt (nogrimstu, nogrimu)`). Following one is a lookup of that string that shows only entries with that `lemma`. Clients may ignore it.
 - `senses[].examples`: optional sentences that show the sense in use, at most three. `text` is in the looked-up word's language, and the optional `translation` in the pair's target language. Both are plain text, at most 300 characters. Clients may ignore it.
-- `sources`: optional links to the pages the entry is built from (the word's Wiktionary page; two when a meaning was copied from a base word's page). The client uses a link only when its origin is the origin of a `url` in the metadata `sources`, and names it with that source's `name` (see Sources). An entry the server wrote itself has none.
+- `sources`: optional links to the pages the entry is built from (the word's Wiktionary page; two when a meaning was copied from a base word's page). The client shows a link only when its origin is the origin of a `url` in the metadata `sources`, and names it with that source's `name` (see Sources). An entry the server wrote itself has none.
 - `pron`: optional, and so is every field in it.
     - `ipa`: IPA strings.
     - `audio`: recordings, as links, never embedded data.
         - `url`: the file. Clients play it only when the user asks, over `https`, from the server's own host or `upload.wikimedia.org`.
-        - `source`: optional link to the page that credits the recording (its file page on Wikimedia Commons). The same rule applies as to an entry's `sources`. Two items with the same `source` are one recording in two formats.
+        - `source`: optional link to the page that credits the recording (its file page on Wikimedia Commons). Shown under the same rule as an entry's `sources`. Two items with the same `source` are one recording in two formats.
     - `reading`: the word in a script the user can sound out (kana for Japanese, Latin letters for Cyrillic).
 - `segments`: optional split of the word into written pieces (`Rettung` + `s` + `fonds`) or logical ones (`talo` + `ssa`). The entries mean the same with or without it.
     - `text`: joined in order, the texts equal the word exactly as sent, before NFC or case folding. One exception: when the client sends only a piece of a word (`食` of `食べました`, `midi` of `l'après-midi`), the server may name the whole word as the one-string `match` of its first entry, and the texts then equal that string instead of `word` (see Context-match). A one-string `match` may also be a phrase around `word` (`pour qu'il` for `qu'il`), whose segments split `word`, so the client tells the two apart by what the texts join to, and drops segments that join to neither.
