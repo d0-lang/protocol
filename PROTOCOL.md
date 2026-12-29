@@ -334,8 +334,8 @@ Rules:
     - `word`: optional number of the word the segment belongs to, for a split that covers several words of the text, because the client's piece was cut across them (`はま` of `彼はまだ来ない`). Without it, the segment belongs to word 0, so a split without numbers is one word. The first segment is in word 0, and each next one is in the same word or in the next (`0`, `0`, `1`, `2`).
     - When the split covers several words, the client shows the word that holds the clicked letter: its segments, with the main segment picked among them, and the entries in no segment. The other words are not shown. When the user picks a piece without pointing at a letter (with a gamepad), its first letter counts as the clicked one. When the user selected the text instead, that word has no entries, or the numbers break the rule above, the client shows the split as if it had no numbers.
     - Endings are ordinary entries: a canonical `lemma` (`-ssa` for `ssa` and `ssä`), their meaning as the gloss, and `pos` `X` unless a UD tag fits (`AUX`). The segment `text` stays the surface form.
-- `marked`: optional. `word` exactly as sent, with the marks its text leaves out: `руки́` for `руки`, `ещё` for `еще`, `كُتُب` for `كتب`.
-    - Only combining marks are added (`ё` is `е` with one). The letters, the capitals and the marks `word` already has stay as they are.
+- `marked`: optional. Clarifies how the word is said, in languages whose texts leave out marks for it: stress in Russian and Ukrainian (`руки́` for `руки`, `ещё` for `еще`), vowels in Arabic and Hebrew (`كُتُب` for `كتب`). It is `word` as sent, with those marks added.
+    - Only combining marks are added (`ё` is `е` with one). The letters, the capitals and the marks `word` already has stay as they are, so it does not correct spelling.
     - It is the form in the text, not the `lemma`, and agrees with the first entry.
     - The server sends it only when one way to mark the word is possible, from `word` alone or from `context`. Otherwise it leaves the field out (`замок` alone is `за́мок` "castle" or `замо́к` "lock").
     - The client ignores a `marked` that is not `word` with marks added.
