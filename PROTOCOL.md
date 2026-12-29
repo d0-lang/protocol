@@ -354,7 +354,6 @@ Rules:
     - The two are compared in Unicode NFD, where `ё` is `е` and a combining mark: `marked` without the added combining marks equals `word`. The client ignores one that does not.
     - It is the form in the text, not the `lemma`, and agrees with the first entry.
     - The server sends it only when one way to mark the word is possible, from `word` alone or from `context`. Otherwise it leaves the field out (`замок` alone is `за́мок` "castle" or `замо́к` "lock").
-- Not in v1: a word's inflected forms and inflection tables, and usage labels (archaic, colloquial). The form that matched may be a label (see Note: tokenizing and deinflection), and `marked` shows its marks.
 - Not found: `200` with `{"entries": []}`. Errors: `400` with `{"error": "bad_request"}` or `{"error": "unsupported_lang"}`, and `412` with `{"error": "legal_changed"}` when `X-Legal` names other texts than the current ones (see Legal).
 
 ### Lookup context (optional)
