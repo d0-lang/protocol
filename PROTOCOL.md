@@ -111,7 +111,7 @@ In a lookup answer, entries and audio carry links to the exact page they come fr
 
 ### Reports (optional)
 
-`report_url` is the page where users report a wrong or missing answer from this server, `https`. A server without one leaves the field out, and its answers can't be reported.
+`report_url` is the page where users report a wrong or missing answer from this server, `https`. A server without one leaves the field out.
 
 When the user asks to report a lookup, the client opens `report_url` in the browser, with these query parameters added to any the URL already has:
 
