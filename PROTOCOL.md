@@ -366,9 +366,9 @@ Rules:
 - `lemma`: the headword as a learner's dictionary prints it, with marks texts leave out (`соба́ка`) and, where the server chooses, what is learned with the word (`der Hund`, `der/das Bonbon`). Words in round brackets are learned with it but not written with it in text, like a Latvian verb's key forms (`nogrimt (nogrimstu, nogrimu)`). Grammar a dictionary prints as an abbreviation goes in `labels`.
 - `pos`: a Universal Dependencies tag (`NOUN`, `VERB`, `ADJ`, ...), or `X` when none fits.
 - `labels`: optional tags for the headword, mostly grammar (`["f", "anim"]`, `["pf"]`), and the form that matched (`["3sg pres"]`). The server picks the strings, and the client shows them without interpreting them. A server may explain them (see Label explanations).
-- `forms`: optional. The form of the headword that `word` is, where it is not the headword itself. More than one when forms said differently are written alike (`руки`: `руки́` and `ру́ки`).
-    - `text`: the form, with the marks its text leaves out, like `lemma` (`руки́`).
-    - `labels`: optional, those of the entry's `labels` that are about this form. The entry's `labels` still has all of them, for clients that ignore `forms`. The ones no form has are about the headword (`f`, `inan`). When the server doesn't know which form a label is about, each form has it.
+- `forms`: optional. The form of the headword that `word`, or the entry's segment of it, is, where it is not the headword itself. More than one when forms said differently are written alike (`руки`: `руки́` and `ру́ки`).
+    - `text`: the form as the server spells it, with the marks its text leaves out, like `lemma` (`руки́`).
+    - `labels`: optional, those of the entry's `labels` that are about this form. The entry's `labels` still has all of them, for clients that ignore `forms`. In an entry with `forms`, the ones no form has are about the headword (`f`, `inan`). When the server doesn't know which form a label is about, each form has it.
     - `pron`: optional, the form's own, with the fields of an entry's `pron`. The entry's `pron` is always the headword's.
     - `gloss`: optional, the form in the pair's target language, plain text, at most 60 characters (`went` for `ging`). What the word means is in `senses`.
 - `senses[].glosses`: at least one string. What the word means in this sense, in the pair's target language: one or more equivalents (`["mother"]`), or a definition, which a same-language pair always sends.
