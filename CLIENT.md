@@ -15,6 +15,7 @@ Advice on showing answers and asking the user, from building [DaDict](https://gi
 ## Showing an answer
 
 - **Labels** go next to the headword. One without an explanation is shown as it is.
+- **`forms`** go on a line of their own under the headword, each with its labels, IPA and gloss. The first line then looks the same whichever form was clicked: the headword, its IPA, and the labels no form has. Forms with the same labels can share them.
 - **Examples** go after the glosses of their sense.
 - **Segments**: open on the main one, with the entries of the whole word. Keep the others in written order, for the user to pick.
 - **A split of several words** (`word` on segments): show only the clicked word. When the user picks a piece without pointing at a letter, as with a gamepad, count its first letter as the clicked one. When they selected the text, show the whole split.
