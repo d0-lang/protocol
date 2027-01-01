@@ -216,6 +216,42 @@ Russian entry with `labels` (German puts the article into `lemma` instead):
 }
 ```
 
+Entries with `forms`, which tell the headword from the form in the text:
+
+```jsonc
+// { "word": "ging", "lang": "de_en" }
+{
+  "entries": [
+    {
+      "lemma": "gehen",
+      "pos": "VERB",
+      "pron": { "ipa": ["/ˈɡeːən/"] },
+      "labels": ["1/3sg past"],
+      "forms": [
+        { "text": "ging", "labels": ["1/3sg past"], "pron": { "ipa": ["/ɡɪŋ/"] }, "gloss": "went" }
+      ],
+      "senses": [ { "glosses": ["to go, to walk"] } ]
+    }
+  ]
+}
+
+// { "word": "руки", "lang": "ru_en" }, which may be either of two forms
+{
+  "entries": [
+    {
+      "lemma": "рука́",
+      "pos": "NOUN",
+      "labels": ["f", "inan", "gen sg", "nom/acc pl"],
+      "forms": [
+        { "text": "руки́", "labels": ["gen sg"] },
+        { "text": "ру́ки", "labels": ["nom/acc pl"] }
+      ],
+      "senses": [ { "glosses": ["hand, arm"] } ]
+    }
+  ]
+}
+```
+
 Use `marked` to clarify accentuation:
 
 ```jsonc
@@ -330,6 +366,11 @@ Rules:
 - `lemma`: the headword as a learner's dictionary prints it, with marks texts leave out (`соба́ка`) and, where the server chooses, what is learned with the word (`der Hund`, `der/das Bonbon`). Words in round brackets are learned with it but not written with it in text, like a Latvian verb's key forms (`nogrimt (nogrimstu, nogrimu)`). Grammar a dictionary prints as an abbreviation goes in `labels`.
 - `pos`: a Universal Dependencies tag (`NOUN`, `VERB`, `ADJ`, ...), or `X` when none fits.
 - `labels`: optional tags for the headword, mostly grammar (`["f", "anim"]`, `["pf"]`), and the form that matched (`["3sg pres"]`). The server picks the strings, and the client shows them without interpreting them. A server may explain them (see Label explanations).
+- `forms`: optional. The form of the headword that `word` is, where it is not the headword itself. More than one when forms said differently are written alike (`руки`: `руки́` and `ру́ки`).
+    - `text`: the form, with the marks its text leaves out, like `lemma` (`руки́`).
+    - `labels`: optional, those of the entry's `labels` that are about this form. The entry's `labels` still has all of them, for clients that ignore `forms`. The ones no form has are about the headword (`f`, `inan`). When the server doesn't know which form a label is about, each form has it.
+    - `pron`: optional, the form's own, with the fields of an entry's `pron`. The entry's `pron` is always the headword's.
+    - `gloss`: optional, the form in the pair's target language, plain text, at most 60 characters (`went` for `ging`). What the word means is in `senses`.
 - `senses[].glosses`: at least one string. What the word means in this sense, in the pair's target language: one or more equivalents (`["mother"]`), or a definition, which a same-language pair always sends.
 - `senses[].see`: optional words the sense points at (`"synonym of grządka"` → `["grządka"]`). It names a word, never a sense, written as its entry's `lemma` (`der Hund`, not `Hund`), one per lemma when there are several (`der See`, `die See`). Each must have an entry on this server. A client finding it in the glosses may match it without its parts in round brackets (`nogrimt` for `nogrimt (nogrimstu, nogrimu)`). Following one is a lookup of that string that shows only entries with that `lemma`. Clients may ignore it.
 - `senses[].examples`: optional sentences that show the sense in use, at most three. `text` is in the looked-up word's language, and the optional `translation` in the pair's target language. Both are plain text, at most 300 characters. Clients may ignore it.
@@ -453,5 +494,5 @@ The answer to that click is `は`. A click on `ま` sends the same request and g
 - The client only finds the piece of text the user clicked, with the browser's word segmenter. It needs no tokenizer per language, though one may be added for some languages later. The server receives that piece as it appears in the text, plus `context` as described above.
 - What the piece belongs to in the sentence is found on the server, from `context`: German separable verbs, phrases, hyphen-joined words, and word boundaries in Japanese and Chinese.
 - A segmenter without a dictionary cuts inflected words short in scripts without spaces (`Intl.Segmenter` splits `食べました` into `食`, `べ`, `ま`, `した`), and cuts words at hyphens everywhere (`l'après`, `-`, `midi`). With `context`, the server finds the whole word around the click and returns it as `match`; without `context` it answers the piece as sent.
-- Deinflection happens on the server: an inflected word (`Mütter`) returns the entries of its base form (`Mutter`). The server may name the form that matched with `labels` on that entry, explained like any other label (`va` returns `aller` with `3sg pres` and `2sg imp`, since it is both; `並んで` returns `並ぶ` with `て form`). It names only the matched form, never the rest of the word's forms.
+- Deinflection happens on the server: an inflected word (`Mütter`) returns the entries of its base form (`Mutter`). The server may name the form that matched with `labels` on that entry, explained like any other label (`va` returns `aller` with `3sg pres` and `2sg imp`, since it is both; `並んで` returns `並ぶ` with `て form`). With `forms` it also says how that form is written and said. It names only the matched form, never the rest of the word's forms.
 - The server returns all matching entries. Picking the right sense is out of scope for this protocol.
